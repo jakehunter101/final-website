@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jakob Hunter - About Me</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #f6efe7;
+    }
+
+    .sidebar {
+      min-height: 100vh;
+      background-color: #c75a2a;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .profile-pic {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar-name {
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .sidebar-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-nav .nav-link {
+      color: #ffeede;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar-nav .nav-link.active,
+    .sidebar-nav .nav-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .social-links a {
+      color: #ffeede;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .social-links a:hover {
+      text-decoration: underline;
+    }
+
+    .main-content {
+      padding: 2rem 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        padding: 1.5rem;
+      }
+    }
+
+    .section-title {
+      margin-top: 1rem;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <!-- LEFT SIDEBAR -->
+      <aside class="col-md-3 col-lg-2 sidebar">
+        <!-- your picture -->
+        <img src="jake-profile.jpg" alt="Photo of Jakob Hunter" class="profile-pic" />
+
+        <div class="sidebar-name">Jakob S. Hunter</div>
+        <div class="sidebar-subtitle">
+          Brigham Young University<br />
+          Pre-Business · GPA 3.85
+        </div>
+
+        <nav class="nav flex-column sidebar-nav">
+          <a class="nav-link active" href="index.html">ABOUT</a>
+          <a class="nav-link" href="resume.html">RESUME</a>
+          <a class="nav-link" href="scratch.html">MY WORK</a>
+          <a class="nav-link" href="webapp.html">WEB APP</a>
+          <a class="nav-link" href="#tableau">TABLEAU SKILLS</a>
+        </nav>
+
+        <div class="mt-auto social-links">
+          <p class="mb-1 fw-semibold">Connect with me</p>
+          <p class="mb-1">
+            <a href="https://www.instagram.com/jakehunter101" target="_blank">@jakehunter101</a>
+          </p>
+          <p class="mb-0">
+            <a
+              href="https://www.linkedin.com/in/jakob-hunter-4596aa353/"
+              target="_blank"
+              >LinkedIn Profile</a
+            >
+          </p>
+        </div>
+      </aside>
+
+      <!-- RIGHT SIDE CONTENT -->
+      <main class="col-md-9 col-lg-10 main-content">
+        <!-- ABOUT SECTION -->
+        <section id="about">
+          <h1 class="mb-3">About Me</h1>
+          <p class="lead">
+            I am a Brigham Young University student studying pre-business in the Marriott
+            School of Business. My overall GPA is 3.85.
+          </p>
+          <p>
+            I love leadership, connecting with new people, and building things that make the
+            world a better place. I’m especially interested in entrepreneurship, real estate,
+            and action sports—whether that’s running apparel brands, working on real estate
+            projects, or racing dirt bikes and skiing.
+          </p>
+        </section>
+
+        <!-- RESUME SNAPSHOT WITH SCREENSHOT -->
+        <section id="resume-snapshot" class="mt-4">
+          <h2 class="section-title">Résumé Snapshot</h2>
+          <p>
+            Here is a quick view of my current résumé. You can also see a fully HTML version
+            on the <a href="resume.html">Résumé page</a>.
+          </p>
+
+          <!-- your resume screenshot -->
+          <img
+            src="resume.png"
+            alt="Résumé of Jakob Hunter"
+            class="img-fluid shadow rounded"
+          />
+        </section>
+
+        <!-- TABLEAU SKILLS SECTION -->
+        <section id="tableau" class="mt-5">
+          <h2 class="section-title">Tableau Skills</h2>
+          <p>
+            In my coursework I’ve learned how to use Tableau to explore data, build
+            dashboards, and tell stories with visualizations. A typical project might include:
+          </p>
+          <ul>
+            <li>Cleaning and organizing raw data for analysis.</li>
+            <li>Building charts that compare performance over time.</li>
+            <li>Highlighting key trends for business decision-makers.</li>
+          </ul>
+
+          <p class="mt-3">
+            For this class project, I’m including a screenshot of a data visualization
+            showing the growth of a few of my ventures over time.
+          </p>
+
+          <!-- your Tableau-style image -->
+          <img
+            src="tableau.png"
+            alt="Sample Tableau-style dashboard"
+            class="img-fluid shadow rounded mt-3"
+          />
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+/* overall page style */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #342f3a;
+  color: #fdfdfd;
+}
+
+/* header with nav */
+.tw-header {
+  background-color: #1b1720;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tw-title h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.tw-title p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.tw-nav a {
+  color: #fdfdfd;
+  text-decoration: none;
+  margin-left: 16px;
+  font-size: 0.9rem;
+}
+
+.tw-nav a.active,
+.tw-nav a:hover {
+  text-decoration: underline;
+}
+
+/* main layout */
+.tw-main {
+  padding: 20px;
+}
+
+/* image strip */
+.tw-image-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.tw-image-row img {
+  flex: 1 1 200px;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+/* era sections */
+.tw-era {
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.tw-era h2 {
+  margin-top: 0;
+}
+
+/* different colors for eras */
+.tw-era-red {
+  background-color: #8b1524;
+}
+
+.tw-era-gold {
+  background-color: #b8860b;
+}
+
+.tw-era-green {
+  background-color: #1a6b3b;
+}
+
+/* generic section */
+.tw-section {
+  background-color: #252031;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-top: 20px;
+}
+
+/* ordered list with nested bullets */
+.tw-steps > li {
+  margin-bottom: 10px;
+}
+
+/* tableau image placeholder */
+.tw-tableau-img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+/* youtube video responsive wrapper */
+.tw-video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+.tw-video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* back-to-top link */
+.tw-back-top {
+  text-align: center;
+  margin: 24px 0 8px;
+}
+
+.tw-back-top a {
+  color: #cfe6ff;
+  text-decoration: none;
+}
+
+.tw-back-top a:hover {
+  text-decoration: underline;
+}

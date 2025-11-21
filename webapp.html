@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Snake Game - Jakob Hunter</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #0f172a;
+      color: #e5e7eb;
+    }
+
+    .navbar {
+      background-color: #111827;
+    }
+
+    .navbar-brand,
+    .navbar-nav .nav-link {
+      color: #e5e7eb !important;
+    }
+
+    .navbar-nav .nav-link.active {
+      text-decoration: underline;
+    }
+
+    .game-wrapper {
+      min-height: calc(100vh - 56px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .game-card {
+      background-color: #111827;
+      border-radius: 1rem;
+      padding: 1.5rem 1.75rem;
+      max-width: 640px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1rem;
+    }
+
+    .score {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    #gameCanvas {
+      display: block;
+      margin: 0 auto;
+      background-color: #020617;
+      border-radius: 0.5rem;
+      border: 2px solid #4b5563;
+    }
+
+    .controls {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .controls ul {
+      margin-bottom: 0;
+      padding-left: 1.2rem;
+    }
+
+    .btn-restart {
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top nav -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">Jakob Hunter</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="resume.html">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="scratch.html">My Work</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="webapp.html">Web App</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Game area -->
+  <div class="game-wrapper">
+    <div class="game-card">
+      <div class="game-header">
+        <h1 class="h4 mb-0">Snake Game</h1>
+        <div class="score">Score: <span id="score">0</span></div>
+      </div>
+
+      <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+      <button id="restartBtn" class="btn btn-sm btn-outline-light btn-restart">
+        Restart Game
+      </button>
+
+      <div class="controls mt-3">
+        <p class="mb-1"><strong>How to play</strong></p>
+        <ul>
+          <li>Use the arrow keys (↑ ↓ ← →) to move the snake.</li>
+          <li>Eat the red food squares to grow and increase your score.</li>
+          <li>Don’t run into the walls or your own tail, or the game is over.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Snake game script -->
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("score");
+    const restartBtn = document.getElementById("restartBtn");
+
+    const tileCount = 20; // 20x20 grid
+    const tileSize = canvas.width / tileCount;
+
+    let snake;
+    let velocity;
+    let food;
+    let score;
+    let gameInterval;
+    let gameOver = false;
+
+    function initGame() {
+      snake = [
+        { x: 10, y: 10 },
+        { x: 9, y: 10 },
+        { x: 8, y: 10 }
+      ];
+      velocity = { x: 1, y: 0 }; // moving right
+      score = 0;
+      gameOver = false;
+      scoreEl.textContent = score;
+      placeFood();
+      if (gameInterval) clearInterval(gameInterval);
+      gameInterval = setInterval(gameLoop, 100); // speed
+    }
+
+    function placeFood() {
+      food = {
+        x: Math.floor(Math.random() * tileCount),
+        y: Math.floor(Math.random() * tileCount)
+      };
+
+      // make sure food doesn't spawn on the snake
+      if (snake.some(seg => seg.x === food.x && seg.y === food.y)) {
+        placeFood();
+      }
+    }
+
+    function gameLoop() {
+      if (gameOver) return;
+
+      // move snake head
+      const head = {
+        x: snake[0].x + velocity.x,
+        y: snake[0].y + velocity.y
+      };
+
+      // collision with walls
+      if (
+        head.x < 0 ||
+        head.x >= tileCount ||
+        head.y < 0 ||
+        head.y >= tileCount
+      ) {
+        endGame();
+        return;
+      }
+
+      // collision with self
+      if (snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+        endGame();
+        return;
+      }
+
+      snake.unshift(head); // add new head
+
+      // check food
+      if (head.x === food.x && head.y === food.y) {
+        score++;
+        scoreEl.textContent = score;
+        placeFood();
+      } else {
+        snake.pop(); // remove tail if no food eaten
+      }
+
+      drawGame();
+    }
+
+    function drawGame() {
+      // clear
+      ctx.fillStyle = "#020617";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // draw food
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(food.x * tileSize, food.y * tileSize, tileSize, tileSize);
+
+      // draw snake
+      for (let i = 0; i < snake.length; i++) {
+        ctx.fillStyle = i === 0 ? "#22c55e" : "#4ade80";
+        ctx.fillRect(
+          snake[i].x * tileSize,
+          snake[i].y * tileSize,
+          tileSize - 1,
+          tileSize - 1
+        );
+      }
+    }
+
+    function endGame() {
+      gameOver = true;
+      clearInterval(gameInterval);
+
+      ctx.fillStyle = "rgba(15, 23, 42, 0.8)";
+      ctx.fillRect(0, canvas.height / 2 - 30, canvas.width, 60);
+
+      ctx.fillStyle = "#e5e7eb";
+      ctx.font = "20px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(
+        "Game Over! Press Restart to play again.",
+        canvas.width / 2,
+        canvas.height / 2 + 5
+      );
+    }
+
+    // handle keyboard
+    window.addEventListener("keydown", (e) => {
+      if (gameOver) return;
+
+      switch (e.key) {
+        case "ArrowUp":
+          if (velocity.y === 1) break; // don't go directly opposite
+          velocity = { x: 0, y: -1 };
+          break;
+        case "ArrowDown":
+          if (velocity.y === -1) break;
+          velocity = { x: 0, y: 1 };
+          break;
+        case "ArrowLeft":
+          if (velocity.x === 1) break;
+          velocity = { x: -1, y: 0 };
+          break;
+        case "ArrowRight":
+          if (velocity.x === -1) break;
+          velocity = { x: 1, y: 0 };
+          break;
+      }
+    });
+
+    // restart button
+    restartBtn.addEventListener("click", () => {
+      initGame();
+    });
+
+    // start the game when the page loads
+    initGame();
+  </script>
+</body>
+</html>
